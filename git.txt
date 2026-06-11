@@ -1,0 +1,21 @@
+[Powershell]
+ssh-keygen -t rsa -b 4096 -C "example.com"
+
+[Git]
+git init
+
+git add .
+
+git commit -m "first commit"
+
+git branch -M main
+
+git remote add origin username@svth01.nswni.com:domains/example.com/inwtest.git
+
+git push -u origin main
+
+ssh username@svth01.nswni.com "git -C ~/domains/example.com/inwtest.git symbolic-ref HEAD refs/heads/main"
+
+ssh username@svth01.nswni.com "echo '#!/bin/bash' > ~/domains/example.com/inwtest.git/hooks/post-receive && echo 'GIT_WORK_TREE=~/domains/example.com/public_html git checkout -f' >> ~/domains/example.com/inwtest.git/hooks/post-receive && chmod +x ~/domains/example.com/inwtest.git/hooks/post-receive"
+
+git commit --allow-empty -m "trigger deploy" && git push origin main
